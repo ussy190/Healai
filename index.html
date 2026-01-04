@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HealAI - Complete AI Health Platform</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>HealAI</h1>
+    <p>Your AI health assistant for symptoms, diseases, wounds, and payment subscription</p>
+  </header>
+
+  <section class="introduction">
+    <h2>Welcome to HealAI</h2>
+    <p>HealAI helps you understand your symptoms, wounds, and diseases safely.  
+       Type symptoms or a disease, or snap your wound, and our AI will provide causes, remedies, probabilities, affected organs, and severity.  
+       <strong>Note:</strong> This is not a substitute for professional medical advice.</p>
+  </section>
+
+  <section class="fee-info">
+    <h3>Subscription Fee</h3>
+    <p>Fee: ₦5,000 / 1 Month</p>
+    <p>Payment Account: 9127061989 (Zahrau Musa, Opay)</p>
+    <input type="text" id="paymentRef" placeholder="Enter Transaction Reference">
+    <input type="text" id="payerName" placeholder="Enter Your Name">
+    <button onclick="verifyPaymentSystem()">Verify Payment & Activate Subscription</button>
+    <div id="paymentResult" class="result"></div>
+  </section>
+
+  <section class="features">
+    <div class="feature">
+      <h3>Symptom Checker</h3>
+      <textarea id="symptomInput" placeholder="Type your symptoms here..."></textarea>
+      <button onclick="checkSymptoms()">Check Symptoms</button>
+      <div id="symptomResult" class="result"></div>
+      <div id="symptomProbability"></div>
+      <img src="body.svg" id="bodyDiagram" alt="Body Diagram">
+    </div>
+
+    <div class="feature">
+      <h3>Wound Analyzer</h3>
+      <input type="file" id="woundInput" accept="image/*">
+      <button onclick="analyzeWound()">Analyze Wound</button>
+      <div id="woundResult" class="result"></div>
+    </div>
+
+    <div class="feature">
+      <h3>Disease Lookup</h3>
+      <input type="text" id="diseaseInput" placeholder="Type disease name...">
+      <button onclick="lookupDisease()">Lookup Disease</button>
+      <div id="diseaseResult" class="result"></div>
+      <div id="diseaseProbability"></div>
+      <img src="body.svg" id="diseaseBodyDiagram" alt="Body Diagram">
+    </div>
+  </section>
+
+  <section class="receipt-section">
+    <h3>E-Receipt</h3>
+    <div id="receipt" class="receipt-box">
+      <h2>HealAI Payment Receipt</h2>
+      <p><strong>Receipt ID:</strong> <span id="receiptId"></span></p>
+      <p><strong>Customer Name:</strong> <span id="customerName"></span></p>
+      <p><strong>Date:</strong> <span id="dateIssued"></span></p>
+      <p><strong>Amount Paid:</strong> ₦5,000</p>
+      <p><strong>Transaction Reference:</strong> <span id="transactionRef"></span></p>
+      <p><strong>Status:</strong> <span id="receiptStatus" class="status"></span></p>
+      <p><strong>Subscription Validity:</strong> 1 Month</p>
+      <p class="footer">HealAI — Verified Payment | Official Receipt</p>
+    </div>
+    <button onclick="downloadReceipt()">Download Receipt</button>
+  </section>
+
+  <section class="health-tips">
+    <h2>Health Tips</h2>
+    <ul id="tipsList"></ul>
+  </section>
+
+  <section class="disclaimer">
+    <p><strong>Disclaimer:</strong> HealAI is informational only. Consult a healthcare professional for serious conditions.</p>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
